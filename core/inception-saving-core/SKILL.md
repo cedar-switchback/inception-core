@@ -1,11 +1,11 @@
 ---
-name: inception-saving-core
-description: Use only in Claude projects whose instructions say "Part of Inception" (formerly inception-saving): starting a session, saving work to the project's files ("save", "RS"), loose ends ("LE"), housekeeping ("HK"), check email ("CE"), wrap up ("WU"), moving to a new chat ("NC"), starting a new module, and "check for updates".
+name: "inception-saving-core"
+description: "Use only in Claude projects whose instructions say \"Part of Inception\" (formerly inception-saving): starting a session, saving work to the project's files (\"save\", \"RS\"), loose ends (\"LE\"), housekeeping (\"HK\"), check email (\"CE\"), wrap up (\"WU\"), moving to a new chat (\"NC\"), starting a new module, and \"check for updates\"."
 ---
 
 # Inception: Saving Between Chats (Core)
 
-**Core skill, Inception alpha 1.11 (12/6/2026).** Part of Inception's Core (formerly `inception-saving`). Don't edit this file: the owner's own changes go in their settings (the "Inception settings" block and the Inception project's `claude/my-changes.md`) and win over this skill.
+**Core skill, Inception alpha 1.12 (12/8/2026).** Part of Inception's Core (formerly `inception-saving`). Don't edit this file: the owner's own changes go in their settings (the "Inception settings" block and the Inception project's `claude/my-changes.md`) and win over this skill.
 
 **Where this applies:** only in projects whose instructions say "Part of Inception".
 
@@ -57,7 +57,7 @@ Read `manual.md` in full and the to-do. Ask what they want to work on. Don't pit
 **The inbox check** (HK and CE; skip if the manual names no email label or inbox): search **the whole inbox for this project's mail, every thread, with no date limit** (never only mail since a date or since the last check: the goal is an inbox that holds only what's still current, and older unfinished mail is exactly what gets forgotten; page through every result until none are left, and say in the report how many threads you checked) and give three lists, emails lettered under each, one line each (sender | subject | why, with a link): **Can delete** (promos, pitches, expired notices, and anything with no value later: routine notifications, reminders, birthday notices; flag phishing), **Can archive** (only mail they might look up later: receipts, statements, decisions, real correspondence; **replies first:** if an email needs a reply or a short one would be polite (a real person answered, helped or asked something), flag it with a suggested reply for their OK, and archive it only after the reply is handled or they say skip), **Needs you** (real people waiting, deadlines, action required). **Before writing the Can archive list, pull their email label list** and name the exact label(s) each email gets; plain archive with no label only when no label fits. They answer per email ("2a delete, rest of 3 archive"). Unsure whether they'd ever look it up: archive. Nothing deleted or archived before their OK.
 
 ## Moving to a new chat ("move chat")
-Move after the chat has compressed, when a very long chat switches topics, or at the end of every RS. There's no daily limit. A new day, a skill update or changed files alone aren't reasons to move (reload the skill instead). Save first, then give a starting prompt in a code block:
+Move after the chat has compressed, when a very long chat switches topics, or at the end of every RS. There's no daily limit. A new day, a skill update or changed files alone aren't reasons to move (reload the skill instead). Save first, then write the starting prompt. You send it in the new chat yourself; it goes to the owner in a code block only as the fallback below:
 ```
 Continuing <project>. Read claude/manual.md in full first. Files updated <date time>.
 First thing: <one action>
@@ -67,7 +67,7 @@ Later: <items>
 Rules added this chat: <rules, or "none">
 ```
 **Name the new chat:** the project's name or a shortened version of it, a space, and today's date as YYYYMMDD (e.g. "Kitchen Project 20261108" or "Kitchen 20261108"). A later chat started the same day adds "_v2", "_v3" with no space ("Kitchen 20261108_v2"). Nothing else: no topic, dash or description. 
-**Claude makes the move itself** (with Claude in Chrome connected; don't hand the owner the steps). In a new Chrome tab: (1) open this project on claude.ai and start a new chat; (2) paste the starting prompt and send it; (3) rename the chat to the name above; (4) pin the new chat and unpin the old one; (5) read the sidebar back (new chat pinned with the right name, old one unpinned), close the tab, and give the owner the link: "Moved: <name>. Open: <link>." The new chat starts working on the prompt right away; that's expected. Never delete or archive the old chat. **Fallback:** if a step fails after the browser retries, or Chrome isn't connected (on a Chromebook, the extension only works while the owner is at it), say which step stopped and give the starting prompt and the name in two code blocks, with "Pin it, unpin the old one."
+**Claude makes the move itself** (with Claude in Chrome connected; don't hand the owner the steps). **First load the Chrome tools:** they may not be loaded yet, so search for them (ToolSearch, "claude-in-chrome") and try one call before deciding Chrome isn't connected. In a new Chrome tab: (1) open this project on claude.ai and start a new chat; (2) paste the starting prompt and send it; (3) rename the chat to the name above; (4) pin the new chat and unpin the old one; (5) read the sidebar back (new chat pinned with the right name, old one unpinned), close the tab, and give the owner the link: "Moved: <name>. Open: <link>." The new chat starts working on the prompt right away; that's expected. Never delete or archive the old chat. **Fallback:** if a step fails after the browser retries, or Chrome isn't connected (on a Chromebook, the extension only works while the owner is at it), say which step stopped and give the starting prompt and the name in two code blocks, with "Pin it, unpin the old one."
 
 ## "NC <project>" (new chat)
 The owner says **"NC"** (this project) or **"NC <project name>"** (from the Inception project, any of their projects). Do the same move as at the end of an RS, without the recovery part:
@@ -106,6 +106,7 @@ A **module** is a project that does one specialized thing (the Inception project
 5. Move the topic's notes to the new project; the old one keeps only a pointer.
 
 ## Changelog
+- **alpha 1.12 (12/8/2026)**: moving to a new chat no longer says to give the owner the starting prompt first; Claude loads the Chrome tools and tries them before using the paste fallback.
 - **alpha 1.11 (12/6/2026)**: the update check reads the new GitHub address (cedar-switchback/inception-core).
 - **alpha 1.10 (12/4/2026)**: "NC" / "NC <project>": start a fresh chat in any project the same way RS moves (Claude does it in Chrome: prompt, name, pin, unpin, link); suggested after updates, since new skill versions only load in new chats.
 - **alpha 1.9 (12/4/2026)**: RS runs on its own as soon as the chat was compressed, with a one-line note; with Claude in Chrome connected, Claude moves to the new chat itself (new chat, prompt, name, pin new, unpin old, link); code blocks only as a fallback after a Chrome step fails.

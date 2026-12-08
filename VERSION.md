@@ -1,11 +1,11 @@
 # Inception version
 
-Latest: alpha 1.11 (12/6/2026)
+Latest: alpha 1.12 (12/8/2026)
 
 | Skill | Version | Download |
 |---|---|---|
 | inception-commands-style-core | 1.8 | https://github.com/cedar-switchback/inception-core/raw/main/releases/inception-commands-style-core-1.8.zip |
-| inception-saving-core | 1.11 | https://github.com/cedar-switchback/inception-core/raw/main/releases/inception-saving-core-1.11.zip |
+| inception-saving-core | 1.12 | https://github.com/cedar-switchback/inception-core/raw/main/releases/inception-saving-core-1.12.zip |
 | inception-browser-core | 0.6 | https://github.com/cedar-switchback/inception-core/raw/main/releases/inception-browser-core-0.6.zip |
 
 ## Team add-on (only if your Inception is part of a team)
@@ -16,6 +16,7 @@ Not part of the standard setup and not in the update check. Only people whose In
 | inception-team-core | 1.1 | https://github.com/cedar-switchback/inception-core/raw/main/releases/inception-team-core-1.1.zip |
 
 ## What's new
+- **1.12 (12/8/2026):** when your chat gets moved to a fresh one, your Claude now really does it for you. Some chats were still handing you a starting message to paste; now your Claude loads its Chrome tools and tries the move itself first, and gives you a paste only if a step in Chrome fails. To update from 1.11: one Update card for inception-saving-core.
 - **1.11 (12/6/2026):** Inception's GitHub page has a new address, and your Claude's update check now uses it. Nothing else changes. To update from 1.10: one Update card for inception-saving-core.
 - **1.10 (12/4/2026):** a new command, **NC** (new chat): say "NC" in a project, or "NC <project name>" from your Inception project, and your Claude starts a fresh chat there the same way a recovery save does: starting message sent, named with the date, pinned, old one unpinned, link given. Your Claude suggests it after updates, since new skill versions only load in new chats. To update from 1.9: one Update card for inception-saving-core.
 - **1.9 (12/4/2026):** when a chat gets long and compressed, your Claude now runs a recovery save (RS) on its own and tells you in one line, since you can't tell when it happened. With Claude in Chrome connected, it also moves you to the fresh chat itself: starts it, names it, pins it, unpins the old one and gives you the link (two code blocks to paste only if a Chrome step fails). To update from 1.8: one Update card for inception-saving-core. Also new: a Team add-on for Inceptions that work together (see above); only team members get it.
